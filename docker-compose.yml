@@ -1,0 +1,39 @@
+services:
+  localstack:
+    image: localstack/localstack:3.8
+    container_name: clinsense-localstack
+    ports:
+      - "127.0.0.1:4566:4566"
+    environment:
+      - SERVICES=dynamodb,sns,firehose,lambda,iam,logs
+      - DEFAULT_REGION=us-east-1
+      - LAMBDA_EXECUTOR=local
+    volumes:
+      - localstack_data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: clinsense-mosquitto
+    ports:
+      - "127.0.0.1:1883:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - mosquitto_data:/mosquitto/data
+
+  minio:
+    image: minio/minio:latest
+    container_name: clinsense-minio
+    command: server /data --console-address ":9001"
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    env_file:
+      - .env
+    volumes:
+      - minio_data:/data
+
+volumes:
+  localstack_data:
+  mosquitto_data:
+  minio_data:
