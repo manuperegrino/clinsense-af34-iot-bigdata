@@ -34,3 +34,12 @@ Projeto da disciplina de IoT e Big Data implementando telemetria hospitalar em t
 5. **Encerrar o ambiente:**
 
     ./scripts/down.sh
+
+
+## Log imutável para replay
+
+Caso a regra clínica de detecção de anomalias seja alterada futuramente e exija o reprocessamento dos últimos 6 meses de telemetria, o **Object Store (MinIO / bucket `clinsense-raw`)** desempenha o papel de log imutável para *replay*. O DynamoDB Streams não atende a esse requisito porque retém o histórico de alterações por apenas **24 horas** (além de os registros da tabela `clinsense_quente` expirarem via TTL em 24h), enquanto o MinIO preserva 100% dos eventos JSON brutos particionados temporalmente por 24 meses.
+
+## Nota de Autoria e Uso de IA
+
+Utilizamos o Google Gemini como apoio para geração de scripts de validação (`boto3`), estruturação da matriz comparativa de ingestão e revisão jurídica da LGPD (Art. 11 e Art. 12); toda a implementação do código (`simulador.py`, `bridge.py`, `detector.py`), infraestrutura Docker/Terraform e personalização da tupla (Mauá, VivaMax, P194) foram executadas e validadas manualmente pelo grupo.
