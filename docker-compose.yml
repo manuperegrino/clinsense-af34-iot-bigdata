@@ -22,7 +22,7 @@ services:
       - mosquitto_data:/mosquitto/data
 
   minio:
-    image: minio/minio:latest
+    image: cgr.dev/chainguard/minio:latest
     container_name: clinsense-minio
     command: server /data --console-address ":9001"
     ports:

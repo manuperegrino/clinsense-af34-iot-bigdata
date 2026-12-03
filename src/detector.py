@@ -11,7 +11,7 @@ TABLE_QUENTE = dynamodb.Table("clinsense_quente")
 TABLE_ALERTAS = dynamodb.Table("clinsense_alertas")
 SNS_ARN = os.environ.get("SNS_TOPIC_ARN", "arn:aws:sns:us-east-1:000000000000:clinsense-alertas")
 
-BPM_MAX = 120  # Para o screencast de 90s, altere este valor (ex: para 110) e salve!
+BPM_MAX = 110  # Para o screencast de 90s, altere este valor (ex: para 110) e salve!
 BPM_MIN = 50
 SPO2_MIN = 92
 
